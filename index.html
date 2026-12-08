@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手表展 · 折射窥视柜 操作台</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>手表展 · 折射窥视柜 <small>儿童窥视柜操作台</small></h1>
+  <div class="controls">
+    <label>班次／借展方
+      <select id="profile"></select>
+    </label>
+    <label>本柜材料
+      <select id="material"></select>
+    </label>
+    <button id="btnMag" title="快捷键 M">局部放大镜（原入口）</button>
+    <button id="btnTech" title="快捷键 T">技术插图视窗</button>
+    <label class="chk"><input type="checkbox" id="hints" checked> 辅助提示</label>
+    <label class="chk"><input type="checkbox" id="magHints" checked> 放大镜内提示</label>
+    <button id="btnReset">复位</button>
+  </div>
+</header>
+
+<main>
+  <section class="plan-wrap" id="planWrap">
+    <canvas id="plan" width="680" height="680"></canvas>
+    <canvas id="magnifier" width="260" height="260" class="hidden"></canvas>
+    <div id="magAudit" class="hidden"></div>
+  </section>
+
+  <aside>
+    <div class="readouts" id="readouts"></div>
+
+    <div class="views">
+      <figure>
+        <canvas id="viewFront" width="320" height="220"></canvas>
+        <figcaption>前排实见（截取图①）</figcaption>
+      </figure>
+      <figure>
+        <canvas id="viewSide" width="320" height="220"></canvas>
+        <figcaption>侧席实见（截取图②）</figcaption>
+      </figure>
+    </div>
+
+    <div class="stage">
+      <button id="btnSnap">截取实见</button>
+      <span id="stageInfo">尚未截取</span>
+      <button id="btnSettle" disabled>交班结算</button>
+    </div>
+
+    <div class="log">
+      <div class="log-head">
+        <h2>结算日志</h2>
+        <span>
+          <button id="btnExport">导出 JSON</button>
+          <button id="btnClear">清空</button>
+        </span>
+      </div>
+      <div class="log-scroll">
+        <table id="logTable">
+          <thead>
+            <tr>
+              <th>时间</th><th>班次</th><th>材料</th><th>镜座</th><th>服务</th>
+              <th>钢印θ</th><th>泄露角</th><th>θB/θR</th><th>判定</th><th>实见</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<details class="help">
+  <summary>操作说明</summary>
+  <ul>
+    <li>拖动<b>青色眼点</b>（前排）与<b>橙色眼点</b>（侧席）改变视线；拖动<b>镜座圆环</b>在柜内移动透镜。</li>
+    <li>表冠 B 藏在厚玻璃后，钢印 ST-19 只有把镜座移近（进入焦距）才读得出；但透镜一旦压上侧席视线，借展标签就会被放大读出——是否违围观当班借展方许可。</li>
+    <li>平面图上绿色区＝钢印可辨且合规的镜座位置（保留的可读范围），红色区＝可辨但违规，灰色＝不可辨。</li>
+    <li>参照件 R（灰色虚线）不参与选择，每次结算记录 θB/θR 供对照。</li>
+    <li>「截取实见」冻结两张实见图并核对钢印可辨处与标签泄露角；「交班结算」把本次交付写入日志。</li>
+    <li>局部放大镜走原入口（按钮或 M 键），镜内可关闭辅助提示；技术插图视窗（T 键）用于无提示检验。</li>
+  </ul>
+</details>
+
+<script src="js/optics.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
